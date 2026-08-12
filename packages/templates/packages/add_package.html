@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Package</title>
+</head>
+
+<body>
+
+    <h1>Add New Package</h1>
+
+    <form method="POST" onsubmit="return validateForm()">
+
+        {% csrf_token %}
+
+        <label>Package Name:</label>
+        <input type="text" id="package_name" name="package_name">
+        <br><br>
+
+        <label>Destination:</label>
+        <input type="text" id="destination" name="destination">
+        <br><br>
+
+        <label>Duration:</label>
+        <input type="text" id="duration" name="duration">
+        <br><br>
+
+        <label>Price:</label>
+        <input type="text" id="price" name="price">
+        <br><br>
+
+        <input type="submit" value="Add Package">
+
+    </form>
+
+    <script>
+        function validateForm() {
+
+            var packageName =document.getElementById("package_name").value;
+            var destination =document.getElementById("destination").value;
+            var duration =document.getElementById("duration").value;
+            var price =document.getElementById("price").value;
+
+            if (packageName == "" || destination == "" ||
+                duration == "" || price == "") {
+
+                alert("Please fill in all fields.");
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+
+</body>
+</html>

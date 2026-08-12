@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Packages</title>
+</head>
+
+<body>
+
+    <h1>Tour Packages</h1>
+
+    <table border="1">
+
+        <tr>
+            <th>Sl. No.</th>
+            <th>Package Name</th>
+            <th>Destination</th>
+            <th>Duration</th>
+            <th>Price</th>
+            <th>Edit</th>
+            <th>Delete</th>
+        </tr>
+
+        {% for package in packages %}
+
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ package.package_name }}</td>
+            <td>{{ package.destination }}</td>
+            <td>{{ package.duration }}</td>
+            <td>{{ package.price }}</td>
+
+            <td>
+                <a href="/edit/{{ package.id }}/">Edit</a>
+            </td>
+
+            <td>
+                <a href="/delete/{{ package.id }}/">Delete</a>
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <br>
+
+    <a href="/add/">Add New Package</a>
+
+</body>
+</html>
